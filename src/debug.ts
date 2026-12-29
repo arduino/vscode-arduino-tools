@@ -51,6 +51,10 @@ export interface StartDebugParams {
    */
   readonly board: BoardIdentifier;
   /**
+   * Port selected when starting the debug session, if any.
+   */
+  readonly port?: Readonly<{ address: string; protocol: string }>;
+  /**
    * Absolute filesystem path of the sketch to debug.
    */
   readonly sketchPath: string;
@@ -269,7 +273,8 @@ function buildDebugInfoArgs(
   file: string;
   args: readonly string[];
 }> {
-  const { cliPath, board, programmer, sketchPath, cliConfigPath } = params;
+  const { cliPath, board, port, programmer, sketchPath, cliConfigPath } =
+    params;
   return {
     file: cliPath,
     args: [
@@ -277,6 +282,7 @@ function buildDebugInfoArgs(
       '--info',
       '--fqbn',
       board.fqbn,
+      ...(port ? ['--port', port.address, '--protocol', port.protocol] : []),
       ...(programmer ? ['--programmer', programmer] : []),
       sketchPath,
       ...(cliConfigPath ? ['--config-file', cliConfigPath] : []),

@@ -26,6 +26,31 @@ describe('debug', () => {
     type Params = Parameters<TestMe>[0];
     type Result = ReturnType<TestMe>;
 
+    it('should pass the selected port and protocol with the programmer', () => {
+      const { args } = buildDebugInfoArgs({
+        board: { fqbn: 'a:b:c' },
+        cliPath: '/path/to/cli',
+        port: { address: 'usb3/3-1/3-1.2', protocol: 'teensy' },
+        programmer: 'prog1',
+        sketchPath: '/path/to/sketch',
+      });
+      assert.deepStrictEqual(args, [
+        'debug',
+        '--info',
+        '--fqbn',
+        'a:b:c',
+        '--port',
+        'usb3/3-1/3-1.2',
+        '--protocol',
+        'teensy',
+        '--programmer',
+        'prog1',
+        '/path/to/sketch',
+        '--format',
+        'json',
+      ]);
+    });
+
     it('should build args when programmer is set but no CLI config', () => {
       const expected: Result = {
         file: '/path/to/cli',
