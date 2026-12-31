@@ -24,6 +24,9 @@ async function main() {
     }
     // Download VS Code, unzip it and run the integration test
     await runTests({
+      // VS Code 1.110 started renaming the macOS binary from `Electron` to `Code`.
+      // `@vscode/test-electron` supports that from 3.1.0, which needs Node.js 22.
+      version: '1.109.5',
       extensionDevelopmentPath,
       extensionTestsPath,
       extensionTestsEnv,
